@@ -61,6 +61,14 @@ const SmoothInfiniteScroll = ({ scrollDirection = 'down', iconSet = 'set1' }: Sm
   }, [scrollDirection]);
 
   useAnimatedReaction(
+      () => scrollY.value,
+      (y) => {
+        'worklet';
+        scrollTo(scrollRef, 0, y, false);
+      }
+  )
+
+  /*useAnimatedReaction(
     () => scrollY.value,
     (y) => {
       if (scrollDirection === 'down') {
@@ -80,7 +88,7 @@ const SmoothInfiniteScroll = ({ scrollDirection = 'down', iconSet = 'set1' }: Sm
         }
       }
     }
-  );
+  );*/
 
   return (
     <Animated.ScrollView ref={scrollRef} scrollEnabled={false} showsVerticalScrollIndicator={false}
